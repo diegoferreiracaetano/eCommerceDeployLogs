@@ -27,7 +27,7 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/api/user/create", "/login", "/actuator/health", "/h2-console/**").permitAll()
+						.requestMatchers("/", "/api/items", "/api/user/create", "/login", "/actuator/health", "/h2-console/**").permitAll()
 						.anyRequest().authenticated())
 				.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
 				.authenticationProvider(authenticationProvider)

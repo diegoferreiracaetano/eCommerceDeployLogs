@@ -31,6 +31,17 @@ class EcommerceSecurityIntegrationTests {
 	ObjectMapper objectMapper;
 
 	@Test
+	void homeAndCatalogArePublic() throws Exception {
+		mockMvc.perform(get("/"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.application").value("eCommerce Application"));
+
+		mockMvc.perform(get("/api/items"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(3)));
+	}
+
+	@Test
 	void protectedEndpointsRequireAuthentication() throws Exception {
 		mockMvc.perform(get("/api/user/me"))
 				.andExpect(status().isForbidden());
